@@ -182,6 +182,8 @@ body > * {
 .navbarword {
     margin: 0;
     font-size: 190%;
+    color: inherit;
+    text-decoration: none;
 }
 
 .overall {
