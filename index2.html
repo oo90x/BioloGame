@@ -4,39 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BioloGame</title>
-    <link rel="stylesheet" href="homestyle.css">
+    <link rel="stylesheet" href="indexstyle.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Palette+Mosaic&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body style="display: flex; flex-direction: column; min-height: 100vh;">
-    <div id="navbar" style="background-color: lightblue; display: flex; align-items: center; justify-content: space-between;">
+<body>
+    <div class="navbar">
         
-        <div id="logo" style="display: flex; align-items: center; padding-left: 3%;">
-            <img src="./image/atmlogo.png" alt="ATM Logo" style="height: auto; max-width: 50%; min-width: 160px;"></img>
+        <div class="atmlogo">
+            <img class="atmlogoimage" src="./image/atmlogo.png" alt="ATM Logo"></img>
         </div>
 
-        <div id="submenu" style="display: flex; align-items: center; justify-content: space-between; width: 60%; font-family: Palette Mosaic; font-size: 150%; padding-right: 3%;">
+        <div class="submenu">
 
-            <div>
-                <h2>study</h2>
+            <div class="logos">
+                <a class="navbarword">study</a>
             </div>
 
-            <div>
-                <h2>summary</h2>
+            <div class="logos">
+                <a class="navbarword">summary</a>
             </div>
             
-            <div>
-                <h2>credits</h2>
+            <div class="logos">
+                <a class="navbarword">credits</a>
             </div>
 
-            <div>
-                <h2>med</h2>
-            </div>
+            <a class="logos" href="https://github.com/oo90x" target="_blank" aria-label="Medium" rel="noopener norefferer">
+                <i class="fa-brands fa-medium" style="font-size: 180%;"></i>
+            </a>
 
-            <a href="https://github.com/oo90x" target="_blank" aria-label="GitHub" style="color:black;" rel="noopener norefferer">
+            <a class="logos" href="https://github.com/oo90x" target="_blank" aria-label="GitHub" rel="noopener norefferer">
                 <i class="fa-brands fa-github" style="font-size: 180%;"></i>
             </a>
 
@@ -44,23 +44,31 @@
 
     </div>
 
-    <div style="display: flex; flex: 1;">
-        <div style="background-color: brown; display: flex; flex: 1; justify-content: center; align-items: center;">
-            <h1>image</h1>
+    <div class="mainbody">
+        <div class="stack">
+            <img class="char" id="img1" src="./image/toposleep.PNG" alt="topoSleep">
+            <img class="char" id="img2" src="./image/helicasesleep.PNG" alt="helicaseSleep">
+            <img class="char" id="img3" src="./image/pol1sleep.PNG" alt="pol1sleep">
+            <img class="char" id="img4" src="./image/pol3sleep.PNG" alt="pol3sleep">
+            <img class="char" id="img5" src="./image/primasesleep.PNG" alt="primasesleep">
+            <img class="char" id="img6" src="./image/ligasesleep.PNG" alt="ligasesleep">
+            <img id="img7" src="./image/table.PNG" alt="table">
         </div>
 
-        <div style="display: flex; flex: 1; background-color: cornflowerblue; align-items: center; justify-content: center;">
-            <div style="background-color: coral;">
-                <div style="width: 100%; display: flex;">
-                    <h1>biologame</h1>
+        <div class="halfright">
+            <div class="overall">
+                <div class="biologamewrap">
+                    <h1 class="biologame">BIOLO</h1>
+                    <h1 class="biologame">GAME</h1>
                 </div>
 
                 <div>
-                    <h1>start quiz</h1>
+                    <div class="start"> <a class="innerstart">start quiz</a></div>
                 </div>
             </div>
         </div>
     </div>
+    <script type="module" src="indexscript.js"></script>
 
 </body>
 </html>
