@@ -182,8 +182,132 @@ body > * {
 .navbarword {
     margin: 0;
     font-size: 190%;
+    color: inherit;
+    text-decoration: none;
 }
 
 .overall {
     margin-left: 200px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        gap: 1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .atmlogo {
+        padding-left: 0;
+    }
+
+    .atmlogoimage {
+        width: clamp(100px, 18vw, 160px);
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .submenu {
+        flex: 1;
+        gap: clamp(0.4rem, 1.5vw, 1rem);
+        width: auto;
+        padding-right: 0;
+        font-size: clamp(0.75rem, 1.6vw, 1rem);
+    }
+
+    .navbarword {
+        font-size: 1.55em;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .mainbody {
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+
+    .stack {
+        width: 740px;
+        height: 600px;
+        flex: 0 0 600px;
+        margin-left: calc(50% - 224px);
+        transform: scale(0.8);
+        transform-origin: top left;
+    }
+
+    .halfright {
+        flex: none;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 0 1rem 3rem;
+    }
+
+    .overall {
+        width: min(100%, 620px);
+        margin-left: 0;
+    }
+
+    .biologame {
+        --title-size: clamp(4rem, 12vw, 7.5rem);
+        font-size: var(--title-size);
+        animation-name: biologame-shift-responsive;
+    }
+
+    @keyframes biologame-shift-responsive {
+        0%, 49.99% {
+            font-family: Rubik Doodle Shadow, system-ui;
+            font-size: var(--title-size);
+            transform: rotate(2deg);
+        }
+
+        50%, 100% {
+            font-family: Rubik Doodle Shadow, system-ui;
+            font-size: calc(var(--title-size) + 0.1rem);
+            transform: rotate(-2deg);
+        }
+    }
+
+    .start {
+        font-size: clamp(1.25rem, 3.8vw, 2rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .atmlogo {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .submenu {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        width: 100%;
+        gap: 0.35rem;
+        font-size: clamp(0.75rem, 3.5vw, 1rem);
+    }
+
+    .stack {
+        height: 420px;
+        flex-basis: 420px;
+        margin-left: calc(50% - 154px);
+        transform: scale(0.55);
+    }
+}
+
+@media (max-width: 420px) {
+    .stack {
+        height: 310px;
+        flex-basis: 310px;
+        margin-left: calc(50% - 112px);
+        transform: scale(0.4);
+    }
+
+    .biologame {
+        --title-size: clamp(3.75rem, 18vw, 4.5rem);
+    }
 }
