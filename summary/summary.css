@@ -1,83 +1,191 @@
-:root{
-  --bg:#fdecae;
-  --deep:#2f5648;      /* สีเขียวเข้มของแท่ง */
-  --text:#0f0f0f;
-  --shadow:0 10px 0 rgba(0,0,0,.15);
-  --badge-green:#33b164; /* สีตัวเลขใน badge */
+@import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Doodle+Shadow&display=swap');
+
+:root {
+  --summary-cream: #FFFDF0;
+  --summary-orange: #c46901;
+  --summary-green: #2f5648;
+  --summary-brown: #3a2410;
 }
 
-*{ box-sizing:border-box }
-html,body{ height:100% }
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family: 'Luckiest Guy', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  letter-spacing:.5px;
+.atmlogo {
+  gap: 1rem;
 }
 
-/* Top bar */
-.topbar{
-  display:flex; align-items:center; gap:10px;
-  padding:18px 26px 0;
-}
-.topbar .back{
-  text-decoration:none; color:#111; font-size:40px; line-height:1;
-}
-.topbar .title{
-  flex:1; text-align:center;
-  margin:0 24px 6px;
-  font-size:48px; letter-spacing:2px;
-}
-
-/* Content wrapper */
-.wrap{
-  max-width:980px;
-  margin: 24px auto 60px;
-  padding: 0 28px;
+.back-home {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  background-color: var(--summary-orange);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+  color: var(--summary-cream);
+  font-family: Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
 }
 
-/* Labels row */
-.labels{
-  display:flex; align-items:center; justify-content:space-between;
-  margin: 26px 14px 12px;
-}
-.label-left, .label-right{
-  font-size:28px;
-  text-decoration: underline;
+.back-home:hover {
+  transform: rotate(-8deg) scale(1.12);
+  background-color: #a85700;
 }
 
-/* Lesson rows */
-.row{
-  position:relative;
-  background:var(--deep);
-  border-radius:32px;
-  height:74px;
-  margin:20px 0;
-  box-shadow: var(--shadow);
-  display:flex; align-items:center;
-  padding: 0 28px;
-  color:#fff;
-  border:2px solid rgba(0,0,0,.25);
-}
-.row .row-title{
-  font-size:26px;
+.summary-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  padding: 2rem 1rem 4rem;
 }
 
-/* Badge (ขวาสุด) */
-.badge{
-  margin-left:auto;
-  background:#fff;
-  color:var(--badge-green);
-  font-size:24px;
-  min-width:74px;
-  height:46px;
-  padding: 0 16px;
-  border-radius:999px;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow: 0 6px 0 rgba(0,0,0,.12);
-  border:2px solid rgba(0,0,0,.12);
+.summary-title {
+  margin: 0;
+  color: var(--summary-orange);
+  font-family: "Rubik Doodle Shadow", system-ui;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  text-align: center;
+  animation: summary-wiggle 1s steps(1, end) infinite;
 }
 
-/* empty rows same look butไม่มีข้อความ/คะแนน */
-.row-empty{ color:transparent }
+.scoreboard {
+  width: min(100%, 900px);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 3px solid var(--summary-orange);
+  border-radius: 28px;
+  background: rgba(255, 253, 240, 0.94);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+}
+
+.labels,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.labels {
+  padding: 0 1rem 0.75rem;
+  border-bottom: 2px dashed rgba(196, 105, 1, 0.4);
+  color: var(--summary-orange);
+  font-family: "Palette Mosaic", system-ui;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.labels span:last-child {
+  min-width: 88px;
+  text-align: center;
+}
+
+.row {
+  min-height: 76px;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid rgba(196, 105, 1, 0.25);
+  border-radius: 20px;
+  background: #fff7de;
+  box-shadow: 0 4px 0 rgba(138, 74, 5, 0.12);
+  rotate: 0deg;
+  transition:
+    transform 0.2s cubic-bezier(0.42, 0, 1, 1),
+    box-shadow 0.2s ease-in,
+    rotate 0.2s ease;
+}
+
+.row:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 8px 0 rgba(138, 74, 5, 0.16);
+  animation: row-hover-wiggle 0.25s ease-in-out infinite alternate;
+}
+
+.row-title {
+  color: var(--summary-brown);
+  font-family: Darumadrop One;
+  font-size: clamp(1rem, 3vw, 2rem);
+  font-weight: 400;
+}
+
+.row-title i {
+  margin-right: 0.5rem;
+  color: var(--summary-orange);
+}
+
+.badge {
+  display: flex;
+  min-width: 88px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: var(--summary-green);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+  color: var(--summary-cream);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@keyframes summary-wiggle {
+  0%, 49.99% {
+    transform: rotate(1deg);
+  }
+
+  50%, 100% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes row-hover-wiggle {
+  from {
+    rotate: -0.25deg;
+  }
+
+  to {
+    rotate: 0.25deg;
+  }
+}
+
+@media (max-width: 480px) {
+  .scoreboard {
+    padding: 1rem 0.75rem;
+  }
+
+  .labels,
+  .row {
+    gap: 0.5rem;
+    padding-right: 0.65rem;
+    padding-left: 0.65rem;
+  }
+
+  .labels span:last-child,
+  .badge {
+    min-width: 72px;
+  }
+
+  .badge {
+    height: 42px;
+    padding: 0 0.65rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-home,
+  .summary-title,
+  .row {
+    animation: none;
+    transition: none;
+  }
+
+  .row:hover {
+    transform: none;
+  }
+}

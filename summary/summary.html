@@ -3,36 +3,60 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Summary</title>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <title>Summary | BioloGame</title>
+  <link rel="stylesheet" href="../indexstyle.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="summary.css" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="back" href="../index.html" aria-label="Back">&lg;</a>
-    <h1 class="title">SUMMARY</h1>
+  <header class="navbar">
+    <div class="atmlogo">
+      <a class="back-home" href="../index.html" aria-label="Back to home">&lt;</a>
+      <img class="atmlogoimage" src="../image/atmlogo.png" alt="ATM Logo">
+    </div>
+
+    <nav class="submenu" aria-label="Main navigation">
+      <div class="logos">
+        <a href="../study/study.html" class="navbarword">study</a>
+      </div>
+      <div class="logos">
+        <a href="./summary.html" class="navbarword" aria-current="page">summary</a>
+      </div>
+      <div class="logos">
+        <span class="navbarword">credits</span>
+      </div>
+      <a class="logos" href="https://github.com/oo90x/BioloGame" target="_blank" aria-label="Medium" rel="noopener noreferrer">
+        <i class="fa-brands fa-medium" style="font-size: 180%;"></i>
+      </a>
+      <a class="logos" href="https://github.com/oo90x/BioloGame" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
+        <i class="fa-brands fa-github" style="font-size: 180%;"></i>
+      </a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div class="labels">
-      <span class="label-left">LESSONS:</span>
-      <span class="label-right">SCORE:</span>
-    </div>
+  <main class="summary-content">
+    <h1 class="summary-title">summary</h1>
+    <section class="scoreboard" aria-label="Lesson scores">
+      <div class="labels">
+        <span>LESSONS</span>
+        <span>SCORE</span>
+      </div>
 
-    <div class="row">
-      <div class="row-title">DNA REPLICATION</div>
-      <div id="scoreBadge_replication" class="badge">0/8</div>
-    </div>
+      <div class="row">
+        <div class="row-title"><i class="fa-solid fa-dna" aria-hidden="true"></i> DNA Replication</div>
+        <div id="scoreBadge_replication" class="badge" aria-label="Replication score">0/7</div>
+      </div>
 
-    <div class="row">
-      <div class="row-title">DNA transcription</div>
-      <div id="scoreBadge_transcription" class="badge">0/3</div>
-    </div>
+      <div class="row">
+        <div class="row-title"><i class="fa-solid fa-dna" aria-hidden="true"></i> DNA Transcription</div>
+        <div id="scoreBadge_transcription" class="badge" aria-label="Transcription score">0/3</div>
+      </div>
 
-    <div class="row">
-      <div class="row-title">DNA translation</div>
-      <div id="scoreBadge_translation" class="badge">0/8</div>
-    </div>
+      <div class="row">
+        <div class="row-title"><i class="fa-solid fa-dna" aria-hidden="true"></i> DNA Translation</div>
+        <div id="scoreBadge_translation" class="badge" aria-label="Translation score">0/3</div>
+      </div>
+    </section>
   </main>
 
   <script src="summary.js"></script>

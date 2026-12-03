@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Level 1 — DNA Replication</title>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet" />
+  <title>DNA Game | BioloGame</title>
+  <link href="https://fonts.googleapis.com/css2?family=Palette+Mosaic&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="game.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="icon-btn" href="../shop/shop.html?mode=replication" aria-label="Back">❮</a>
     <h1 class="head-title">Let's start DNA game!</h1>
+    <div class="score-hud">
+      <div class="score-badge">Score: <span id="scoreVal">0</span></div>
+      <div id="plusOne" class="plus-one">+1</div>
+    </div>
   </header> 
 
   <main class="level">
@@ -27,12 +31,6 @@
     </div>
 
     <div id="actions" class="actions"></div>
-    <div class="score-hud">
-      <div class="score-badge">Score: <span id="scoreVal">0</span></div>
-    </div>
-    <div id="plusOne" class="plus-one">+1</div>
-
-    
   </main>
 
   <script type="module" src="game2.js"></script>

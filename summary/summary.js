@@ -1,23 +1,51 @@
 (function(){
-  // ค่า default ถ้ายังไม่เคยมี
-  const rawScore_replication = localStorage.getItem('replicationScore');
-  const rawMax_replication   = localStorage.getItem('replicationMax');
-  const rawScore_transcription = localStorage.getItem('transcriptionScore');
-  const rawMax_transcription   = localStorage.getItem('transcriptionMax');
-  const rawScore_translation = localStorage.getItem('translationScore');
-  const rawMax_translation   = localStorage.getItem('translationMax');
+  const hoverSound = new Audio('../sound/hoverClickSound.mp3');
+  hoverSound.preload = 'auto';
+  let hoverSoundWarningShown = false;
 
-  const score_replication = Number.isFinite(+rawScore_replication) ? +rawScore_replication : 0;
-  const max_replication   = Number.isFinite(+rawMax_replication)   ? +rawMax_replication   : 7;
-  const score_transcription = Number.isFinite(+rawScore_transcription) ? +rawScore_transcription : 0;
-  const max_transcription   = Number.isFinite(+rawMax_transcription)   ? +rawMax_transcription   : 3;
-  const score_translation = Number.isFinite(+rawScore_translation) ? +rawScore_translation : 0;
-  const max_translation   = Number.isFinite(+rawMax_translation)   ? +rawMax_translation   : 3;
+  const playHoverSound = () => {
+    hoverSound.currentTime = 0;
+    hoverSound.play().catch(error => {
+      if (!hoverSoundWarningShown) {
+        console.warn('Unable to play the hover sound:', error);
+        hoverSoundWarningShown = true;
+      }
+    });
+  };
 
-  const badge_replication = document.getElementById('scoreBadge_replication');
-  badge_replication.textContent = `${score_replication}/${max_replication}`;
-  const badge_transcription = document.getElementById('scoreBadge_transcription');
-  badge_transcription.textContent = `${score_transcription}/${max_transcription}`;
-  const badge_translation = document.getElementById('scoreBadge_translation');
-  badge_translation.textContent = `${score_translation}/${max_translation}`;
+  document.querySelectorAll('.logos').forEach(element => {
+    element.addEventListener('mouseenter', playHoverSound);
+  });
+
+  const readStoredNumber = (key, fallback) => {
+    const rawValue = localStorage.getItem(key);
+    if (rawValue === null || rawValue.trim() === '') {
+      return fallback;
+    }
+
+    const value = Number(rawValue);
+    return Number.isFinite(value) ? value : fallback;
+  };
+
+  const scores = [
+    {
+      badgeId: 'scoreBadge_replication',
+      score: readStoredNumber('replicationScore', 0),
+      max: readStoredNumber('replicationMax', 7),
+    },
+    {
+      badgeId: 'scoreBadge_transcription',
+      score: readStoredNumber('transcriptionScore', 0),
+      max: readStoredNumber('transcriptionMax', 3),
+    },
+    {
+      badgeId: 'scoreBadge_translation',
+      score: readStoredNumber('translationScore', 0),
+      max: readStoredNumber('translationMax', 3),
+    },
+  ];
+
+  scores.forEach(({ badgeId, score, max }) => {
+    document.getElementById(badgeId).textContent = `${score}/${max}`;
+  });
 })();
