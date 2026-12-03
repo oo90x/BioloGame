@@ -16,3 +16,34 @@ const playHoverSound = () => {
 document.querySelectorAll('.logos, .innerstart').forEach(element => {
   element.addEventListener('mouseenter', playHoverSound);
 });
+
+const sound = document.getElementById('flipSound');
+
+function playFlip() {
+  sound.currentTime = 0;            // restart so quick flips still play
+  sound.play().catch(() => {});     // ignore if the browser blocks it
+}
+
+document.querySelectorAll('.card').forEach(card => {
+
+  // Desktop: mouse hover
+  card.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse') return;
+    card.classList.add('flipped');
+    playFlip();
+  });
+  card.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    card.classList.remove('flipped');
+    playFlip();
+  });
+
+  // Mobile: tap to flip (a tap on the Play button is not caught here)
+  card.addEventListener('click', e => {
+    if (e.target.closest('.play-btn')) return;       // let the link work
+    if (matchMedia('(hover: hover)').matches) return; // desktop already handled
+    card.classList.toggle('flipped');
+    playFlip();
+  });
+
+});

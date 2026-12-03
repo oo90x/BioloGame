@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Doodle+Shadow&display=swap');
+
 .atmlogo {
     gap: 1rem;
 }
@@ -26,7 +28,7 @@
     background-color: #a85700;
 }
 
-.study-content {
+.choose_mode-content {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -36,16 +38,16 @@
     padding: 2rem 1rem 4rem;
 }
 
-.study-title {
+.choose_mode-title {
     margin: 0;
     color: #c46901;
     font-family: "Rubik Doodle Shadow", system-ui;
     font-size: clamp(2.5rem, 8vw, 5rem);
     text-align: center;
-    animation: study-wiggle 1s steps(1, end) infinite;
+    animation: choose_mode-wiggle 1s steps(1, end) infinite;
 }
 
-@keyframes study-wiggle {
+@keyframes choose_mode-wiggle {
     0%, 49.99% {
         transform: rotate(2deg);
     }
@@ -69,4 +71,161 @@
     font-family: "Palette Mosaic", system-ui;
     font-size: 2rem;
     text-align: center;
+}
+
+
+
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 180px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+
+.card {
+  position: relative;
+  width: 260px;
+  height: 360px;
+  perspective: 1200px;
+  cursor: pointer;
+  transform: rotate(var(--tilt, -2deg));
+  transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1);   /* bouncy */
+}
+.card:nth-child(3n+1) { --tilt: -2.5deg; }
+.card:nth-child(3n+2) { --tilt: 1.5deg; margin-top: 14px; }
+.card:nth-child(3n)   { --tilt: -1deg; }
+
+
+.card.flipped {
+  transform: rotate(0deg) translateY(-14px) scale(1.04);
+}
+
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 8%; right: 8%; bottom: -10px;
+  height: 22px;
+  background: rgba(90, 50, 20, 0.35);
+  border-radius: 50%;
+  filter: blur(10px);
+  transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1), opacity 0.5s;
+}
+.card.flipped::before {
+  transform: translateY(14px) scale(0.8);
+  opacity: 0.6;
+}
+
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(.34, 1.4, .5, 1);   /* overshoots, then settles */
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 6px 0 #8a4a05;      
+}
+
+
+.card-front {
+  border: 6px solid #FFFDF0;         
+  box-sizing: border-box;
+}
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.card-back {
+  transform: rotateY(180deg);
+  background-color: #c46901;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color: #FFFDF0;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.card.flipped .card-back { pointer-events: auto; }
+
+.card-back::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed rgba(255, 253, 240, 0.55);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.card-back h2 {
+  font-family: "Palette Mosaic", system-ui;
+  font-size: 1.8rem;
+  margin: 0 0 10px;
+}
+.card-back p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+
+.card-back::after {
+  content: "✦";
+  position: absolute;
+  top: 18px; right: 22px;
+  font-size: 1.4rem;
+  color: #ffd27a;
+  opacity: 0;
+  transform: scale(0) rotate(-40deg);
+  transition: transform 0.5s 0.35s cubic-bezier(.34, 1.8, .64, 1), opacity 0.3s 0.35s;
+}
+.card.flipped .card-back::after {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+
+.play-btn {
+  margin-top: 18px;
+  padding: 10px 34px;
+  background: #FFFDF0;
+  color: #c46901;
+  font-family: "Palette Mosaic", system-ui;
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: transform 0.2s;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0,
+    100% 25%, calc(100% - 5px) 50%, 100% 75%, calc(100% - 3px) 100%,
+    3px 100%,
+    0 75%, 5px 50%, 0 25%
+  );
+}
+.play-btn:hover { transform: rotate(-3deg) scale(1.08); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-inner, .card::before, .card-back::after { transition: none; }
 }
