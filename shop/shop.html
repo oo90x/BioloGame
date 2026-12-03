@@ -4,42 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Choose Enzymes</title>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Palette+Mosaic&family=Rubik+Dirt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="shop.css" />
 </head>
 <body>
+
+  <!-- navbar (same as home page) -->
+  <div class="navbar">
+    <div class="atmlogo">
+      <a class="back-btn" href="../choose_mode/choose_mode.html" aria-label="Back">
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
+      <!-- adjust this path to where atmlogo.png lives relative to shop.html -->
+      <img class="atmlogoimage" src="../image/atmlogo.png" alt="ATM Logo">
+    </div>
+
+    <div class="submenu">
+      <a class="logos navbarword" href="#"><h2>study</h2></a>
+      <a class="logos navbarword" href="#"><h2>summary</h2></a>
+      <a class="logos navbarword" href="#"><h2>credits</h2></a>
+
+      <a class="logos" href="https://medium.com/@your-username" target="_blank" aria-label="Medium" rel="noopener noreferrer">
+        <i class="fa-brands fa-medium" style="font-size: 180%;"></i>
+      </a>
+      <a class="logos" href="https://github.com/oo90x" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
+        <i class="fa-brands fa-github" style="font-size: 180%;"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- page title -->
   <header class="topbar">
-    <a class="icon-btn" href = "../choose_mode/choose_mode.html" aria-label="Back">❮</a>
     <h1>
-      CHOOSE YOUR REQUIRED ENZYMES
-      <span id="modeTitle">FOR DNA REPLICATION</span>
+      <span class="title-small">choose your required enzymes</span>
+      <span id="modeTitle" class="title-big">FOR DNA REPLICATION</span>
     </h1>
   </header>
-      <div id="warning" class="warning"></div>
 
+  <div id="warning" class="warning" role="status"></div>
 
   <main class="container">
     <section id="grid" class="grid"></section>
-
-    <section class="bottom-bar">
-  <a id="clearBtn" class="clear-btn">CLEAR</a>
-
-  <section class="cart">
-    <div class="cart-left">
-      <div class="bag-icon" aria-hidden="true">
-        <div class="bag-handle"></div>
-        <div class="bag-body"></div>
-      </div>
-      <div class="cart-title">VIEW FULL LIST</div>
-    </div>
-    <div id="dotTrack" class="dot-track" aria-live="polite"></div>
-  </section>
-
-  <a class="go-btn" href="#" id="goBtn">GO</a>
-</section>
-
-
   </main>
+
+  <!-- sticky tray at the bottom -->
+  <section class="bottom-bar">
+    <a id="clearBtn" class="clear-btn" role="button">CLEAR</a>
+
+    <section class="cart">
+      <div class="cart-left">
+        <div class="bag-icon" aria-hidden="true">
+          <div class="bag-handle"></div>
+          <div class="bag-body"></div>
+        </div>
+        <div class="cart-title">VIEW FULL LIST</div>
+      </div>
+      <div id="dotTrack" class="dot-track" aria-live="polite"></div>
+    </section>
+
+    <a class="go-btn" href="#" id="goBtn">GO</a>
+  </section>
 
   <script type="module" src="shop.js"></script>
 </body>
