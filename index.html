@@ -4,71 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BioloGame</title>
-    <link rel="stylesheet" href="indexstyle.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Palette+Mosaic&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="homestyle.css">
 </head>
-
 <body>
-    <div class="navbar">
-        
-        <div class="atmlogo">
-            <img class="atmlogoimage" src="./image/atmlogo.png" alt="ATM Logo"></img>
+    <div class="container">
+        <!-- Left Menu -->
+        <div class="sidebar">
+            <a href="index.html" class="menu home">HOME</a>
+            <a href="../study/study.html" class="menu study">STUDY</a>
+            <a href="../choose_mode/choose_mode.html" class="menu quiz">QUIZ GAME</a>
+            <a href="../summary/summary.html" class="menu summary">SUMMARY</a>
         </div>
 
-        <div class="submenu">
-
-            <div class="logos">
-                <a href="./study/study.html" class="navbarword">study</a>
-            </div>
-
-            <div class="logos">
-                <a href="./summary/summary.html" class="navbarword">summary</a>
-            </div>
-            
-            <div class="logos">
-                <a class="navbarword">credits</a>
-            </div>
-
-            <a class="logos" href="https://github.com/oo90x/BioloGame" target="_blank" aria-label="Medium" rel="noopener norefferer">
-                <i class="fa-brands fa-medium" style="font-size: 180%;"></i>
-            </a>
-
-            <a class="logos" href="https://github.com/oo90x/BioloGame" target="_blank" aria-label="GitHub" rel="noopener norefferer">
-                <i class="fa-brands fa-github" style="font-size: 180%;"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-    <div class="mainbody">
-        <div class="stack">
-            <img class="char" id="img1" src="./image/toposleep.PNG" alt="topoSleep">
-            <img class="char" id="img2" src="./image/helicasesleep.PNG" alt="helicaseSleep">
-            <img class="char" id="img3" src="./image/pol1sleep.PNG" alt="pol1sleep">
-            <img class="char" id="img4" src="./image/pol3sleep.PNG" alt="pol3sleep">
-            <img class="char" id="img5" src="./image/primasesleep.PNG" alt="primasesleep">
-            <img class="char" id="img6" src="./image/ligasesleep.PNG" alt="ligasesleep">
-            <img id="img7" src="./image/table.PNG" alt="table">
-        </div>
-
-        <div class="halfright">
-            <div class="overall">
-                <div class="biologamewrap">
-                    <h1 class="biologame">BIOLO</h1>
-                    <h1 class="biologame">GAME</h1>
-                </div>
-
-                <div>
-                    <div class="start"> <a href="./choose_mode/choose_mode.html"class="innerstart">start quiz</a></div>
-                </div>
-            </div>
+        <!-- Main Content -->
+        <div class="main">
+            <h1>WELCOME TO<br>BIOLOGAME!</h1>
+            <label for="username" class="user-label">USER:</label>
+            <input type="text" id="username" placeholder="YOUR NAME">
         </div>
     </div>
-    <script type="module" src="indexscript.js"></script>
-
 </body>
 </html>
