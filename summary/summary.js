@@ -17,6 +17,28 @@
     element.addEventListener('mouseenter', playHoverSound);
   });
 
+  const rowHoverSound = new Audio('../sound/subtleHoverClickSound.mp3');
+  rowHoverSound.preload = 'auto';
+  let rowHoverSoundWarningShown = false;
+
+  const playRowHoverSound = () => {
+    rowHoverSound.currentTime = 0;
+    rowHoverSound.play().catch(error => {
+      if (!rowHoverSoundWarningShown) {
+        console.warn('Unable to play the score row hover sound:', error);
+        rowHoverSoundWarningShown = true;
+      }
+    });
+  };
+
+  document.querySelectorAll('.scoreboard .row').forEach(element => {
+    element.addEventListener('mouseenter', playRowHoverSound);
+    element.addEventListener('mouseleave', () => {
+      rowHoverSound.pause();
+      rowHoverSound.currentTime = 0;
+    });
+  });
+
   const readStoredNumber = (key, fallback) => {
     const rawValue = localStorage.getItem(key);
     if (rawValue === null || rawValue.trim() === '') {

@@ -20,8 +20,8 @@ document.querySelectorAll('.logos, .innerstart').forEach(element => {
 const sound = document.getElementById('flipSound');
 
 function playFlip() {
-  sound.currentTime = 0;            // restart so quick flips still play
-  sound.play().catch(() => {});     // ignore if the browser blocks it
+  sound.currentTime = 0;          
+  sound.play().catch(() => {});    
 }
 
 document.querySelectorAll('.card').forEach(card => {
@@ -35,13 +35,12 @@ document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('pointerleave', e => {
     if (e.pointerType !== 'mouse') return;
     card.classList.remove('flipped');
-    playFlip();
   });
 
-  // Mobile: tap to flip (a tap on the Play button is not caught here)
+  
   card.addEventListener('click', e => {
-    if (e.target.closest('.play-btn')) return;       // let the link work
-    if (matchMedia('(hover: hover)').matches) return; // desktop already handled
+    if (e.target.closest('.play-btn')) return;    
+    if (matchMedia('(hover: hover)').matches) return;
     card.classList.toggle('flipped');
     playFlip();
   });

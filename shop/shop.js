@@ -18,6 +18,20 @@ document.querySelectorAll('.logos').forEach(element => {
   element.addEventListener('mouseenter', playHoverSound);
 });
 
+const cardHoverSound = new Audio(new URL('../sound/subtleHoverClickSound.mp3', import.meta.url).href);
+cardHoverSound.preload = 'auto';
+let cardHoverSoundWarningShown = false;
+
+const playCardHoverSound = () => {
+  cardHoverSound.currentTime = 0;
+  cardHoverSound.play().catch(error => {
+    if (!cardHoverSoundWarningShown) {
+      console.warn('Unable to play the card hover sound:', error);
+      cardHoverSoundWarningShown = true;
+    }
+  });
+};
+
 const mode = getMode();
 
 // map mode -> path ของ config
@@ -111,6 +125,7 @@ function attachCardHandlers(){
     const plusBtn = card.querySelector('.plus');
     const minusBtn = card.querySelector('.minus');
 
+    card.addEventListener('mouseenter', playCardHoverSound);
     plusBtn.addEventListener('click', () => addEnzyme(id));
     minusBtn.addEventListener('click', () => removeEnzyme(id));
   });
