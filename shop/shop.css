@@ -90,7 +90,8 @@ body > * {
 
 .navbarword h2 {
   margin: 0;
-  font-size: 100%;
+  font-size: 150%;
+  font-weight: 400;
 }
 
 /* ---------- title ---------- */

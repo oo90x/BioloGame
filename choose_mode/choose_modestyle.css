@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Doodle+Shadow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Doodle+Shadow&display=swap');
 
 .atmlogo {
     gap: 1rem;
@@ -180,7 +180,7 @@
 }
 
 .card-back h2 {
-  font-family: "Palette Mosaic", system-ui;
+  font-family: "Darumadrop One", system-ui;
   font-size: 1.8rem;
   margin: 0 0 10px;
 }
