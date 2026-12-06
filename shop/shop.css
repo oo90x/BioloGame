@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Palette+Mosaic&family=Rubik+Dirt&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Doodle+Shadow&display=swap');
 
 :root {
   --cream: #FFFDF0;
@@ -132,6 +132,7 @@ body > * {
 
 .title-small {
   display: block;
+  font-family: Darumadrop One;
   font-size: clamp(1.1rem, 2.6vw, 1.8rem);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -148,15 +149,16 @@ body > * {
 }
 
 @keyframes wobble {
-  0%, 49.99% { transform: rotate(1.2deg); }
-  50%, 100%  { transform: rotate(-1.2deg); }
+  0%, 49.99% { transform: rotate(1.1deg) scale(1.01); }
+  50%, 100%  { transform: rotate(-1.1deg); }
 }
 
 /* warning: little sticky note */
 .warning {
+  font-family: Darumadrop One;
   align-self: center;
   min-height: 0;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   color: #fff;
   background: var(--minus);
   padding: 0;
@@ -200,6 +202,7 @@ body > * {
   box-shadow: 0 7px 0 #e3c88a;
   transform: rotate(var(--tilt, -1.5deg));
   transition: transform 0.4s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.4s;
+  font-family: Darumadrop One;
 }
 
 /* dashed stitching */
@@ -329,20 +332,85 @@ body > * {
 }
 
 .cart-title {
+  font-family: Darumadrop One;
   font-size: 1.3rem;
   line-height: 1.05;
   max-width: 110px;
 }
 
-.bag-icon { position: relative; width: 52px; height: 52px; }
-.bag-body {
-  position: absolute; left: 6px; right: 6px; bottom: 0; height: 40px;
-  background: var(--orange-dark); border-radius: 12px;
+/* bag icon -> little woven basket */
+.bag-icon {
+  position: relative;
+  width: 58px;
+  height: 56px;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 4px 0 rgba(138, 74, 5, 0.3));
+  transition: transform 0.3s cubic-bezier(.34, 1.8, .64, 1);
 }
+
+/* the basket wiggles when you hover the tray */
+.cart:hover .bag-icon {
+  transform: rotate(4deg) scale(1.08);
+}
+
+/* rope handle (sits behind the basket) */
 .bag-handle {
-  position: absolute; left: 14px; right: 14px; top: 2px; height: 20px;
-  border: 5px solid var(--orange-dark); border-bottom: none;
-  border-top-left-radius: 16px; border-top-right-radius: 16px;
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 0;
+  height: 28px;
+  border: 4px solid var(--orange-dark);
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+}
+
+/* woven body */
+.bag-body {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 36px;
+  border-radius: 5px 5px 16px 16px;
+  background-color: #e0932f;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(138, 74, 5, 0.38) 0 3px, transparent 3px 9px),
+    repeating-linear-gradient(0deg, rgba(255, 253, 240, 0.28) 0 3px, transparent 3px 8px);
+  box-shadow: inset 0 -4px 0 rgba(138, 74, 5, 0.25);
+}
+
+/* rim around the top of the basket */
+.bag-body::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: -3px;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--orange-dark);
+}
+
+/* stitched line under the rim */
+.bag-body::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 10px;
+  border-top: 2px dashed rgba(255, 253, 240, 0.7);
+}
+
+/* tiny star tucked in the corner, like your artwork */
+.bag-icon::after {
+  content: "✦";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 1.1rem;
+  color: #ffd27a;
+  transform: rotate(14deg);
 }
 
 .dot-track {
@@ -370,51 +438,126 @@ body > * {
   to   { transform: scale(1) rotate(0); }
 }
 
-/* CLEAR: torn sticker */
+/* CLEAR: sewn felt patch */
 .clear-btn {
+  font-family: Darumadrop One;
+  position: relative;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 130px;
   height: 80px;
+  color: var(--cream);
   font-size: 1.6rem;
   letter-spacing: 1px;
-  color: var(--cream);
-  background: var(--minus);
   text-decoration: none;
+  text-shadow: 0 3px 0 #8e3a2f;
   cursor: pointer;
-  transition: transform 0.2s;
-  clip-path: polygon(
-    4px 0, calc(100% - 3px) 0,
-    100% 15%, calc(100% - 6px) 32%, calc(100% - 1px) 50%,
-    calc(100% - 7px) 68%, 100% 84%, calc(100% - 5px) 100%,
-    5px 100%,
-    0 84%, 6px 68%, 1px 50%, 7px 32%, 0 15%
-  );
-}
-.clear-btn:hover { transform: rotate(-3deg) scale(1.08); }
 
-/* GO: round button */
+  /* hand-cut, slightly uneven rounded rectangle */
+  border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
+
+  background-color: #c8564a;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.05  0 0 0 0 0  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  filter: drop-shadow(0 6px 0 #8e3a2f);
+  transform: rotate(2.5deg);          /* leans the opposite way to GO */
+  transition: transform 0.3s cubic-bezier(.34, 1.8, .64, 1), filter 0.2s;
+}
+
+/* dashed stitching */
+.clear-btn::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2.5px dashed rgba(255, 253, 240, 0.7);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.clear-btn:hover {
+  transform: rotate(-3deg) scale(1.08);
+}
+
+.clear-btn:active {
+  transform: translateY(4px) scale(0.96);
+  filter: drop-shadow(0 2px 0 #8e3a2f);
+}
+
+
+/* GO: sewn felt patch */
 .go-btn {
+  font-family: Darumadrop One;
+  position: relative;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100px;
+  width: 104px;
   height: 100px;
-  border-radius: 50%;
-  font-size: 2rem;
-  letter-spacing: 2px;
   color: var(--cream);
-  background: var(--go);
-  border: 4px solid var(--cream);
+  font-size: 2.5rem;
+  letter-spacing: 2px;
   text-decoration: none;
-  box-shadow: 0 8px 0 #1f3a30;
-  transition: transform 0.25s cubic-bezier(.34, 1.8, .64, 1), box-shadow 0.2s;
+  text-shadow: 0 3px 0 #365a2c;
+
+  /* hand-cut, slightly lopsided blob instead of a perfect circle */
+  border-radius: 54% 46% 52% 48% / 47% 53% 47% 53%;
+
+  background-color: #5d8a4a;
+  /* felt / paper grain (same trick as the card backs) */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.2  0 0 0 0 0  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* drop-shadow follows the blob shape, box-shadow would too but this stays soft */
+  filter: drop-shadow(0 7px 0 #365a2c);
+  transform: rotate(-3deg);
+  animation: go-breathe 2.8s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(.34, 1.8, .64, 1), filter 0.2s;
 }
-.go-btn:hover  { transform: rotate(-8deg) scale(1.1); }
-.go-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #1f3a30; }
+
+/* dashed stitching around the edge */
+.go-btn::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2.5px dashed rgba(255, 253, 240, 0.7);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* little star, like the ones in your artwork */
+.go-btn::after {
+  content: "✦";
+  position: absolute;
+  top: -4px;
+  right: 4px;
+  font-size: 1.3rem;
+  color: #ffd27a;
+  text-shadow: none;
+  transform: rotate(12deg);
+  transition: transform 0.3s cubic-bezier(.34, 1.8, .64, 1);
+  pointer-events: none;
+}
+
+.go-btn:hover {
+  animation: none;
+  transform: rotate(4deg) scale(1.1);
+}
+.go-btn:hover::after {
+  transform: rotate(70deg) scale(1.4);
+}
+
+.go-btn:active {
+  transform: translateY(5px) scale(0.96);
+  filter: drop-shadow(0 2px 0 #365a2c);
+}
+
+/* slow, gentle "press me" breathing */
+@keyframes go-breathe {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50%      { transform: rotate(-1deg) scale(1.04); }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
