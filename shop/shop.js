@@ -75,17 +75,23 @@ let selected = loadSelected();
 
 // render grid
 const grid = document.getElementById("grid");
-const shuffledCatalog = [...CATALOG];
-for (let i = shuffledCatalog.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [shuffledCatalog[i], shuffledCatalog[j]] = [shuffledCatalog[j], shuffledCatalog[i]];
+function renderGrid() {
+  const shuffledCatalog = [...CATALOG];
+  for (let i = shuffledCatalog.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledCatalog[i], shuffledCatalog[j]] = [shuffledCatalog[j], shuffledCatalog[i]];
+  }
+  grid.innerHTML = shuffledCatalog.map((e) => cardHTML(e)).join("");
+  attachCardHandlers();
+  updateButtonStates();
 }
-grid.innerHTML = shuffledCatalog.map((e) => cardHTML(e)).join("");
-attachCardHandlers();
+renderGrid();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) renderGrid();
+});
 
 // render dots
 renderDots();
-updateButtonStates();
 
 document.getElementById('clearBtn').addEventListener('click', (e) => {
   e.preventDefault();
