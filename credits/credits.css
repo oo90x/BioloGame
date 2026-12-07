@@ -14,7 +14,6 @@
 
 * { box-sizing: border-box; }
 
-/* ---------- page + dotted background (same as the other pages) ---------- */
 body {
   margin: 0;
   padding: 0;
@@ -44,7 +43,6 @@ body > * {
   z-index: 1;
 }
 
-/* ---------- navbar (same as the other pages) ---------- */
 .navbar {
   display: flex;
   align-items: center;
@@ -117,13 +115,11 @@ body > * {
   text-decoration: none;
 }
 
-/* highlight the page you're on */
 .navbarword.current {
   color: var(--orange);
   text-decoration: none;
 }
 
-/* ---------- heading ---------- */
 .hero {
   text-align: center;
   padding: 1.5rem 1rem 0.5rem;
@@ -156,7 +152,6 @@ body > * {
   50%      { transform: translateY(-3px); }
 }
 
-/* ---------- member cards ---------- */
 .team {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -190,7 +185,6 @@ body > * {
 .member:nth-child(3n+2) { --tilt: 1.4deg; margin-top: 18px; }
 .member:nth-child(3n)   { --tilt: -0.8deg; }
 
-/* dashed stitching */
 .member::before {
   content: "";
   position: absolute;
@@ -205,7 +199,6 @@ body > * {
   box-shadow: 0 16px 0 var(--card-edge);
 }
 
-/* photo */
 .photo {
   position: relative;
   width: 150px;
@@ -229,7 +222,6 @@ body > * {
 .member:hover .photo img,
 .member:hover .photo .initial { transform: rotate(-6deg) scale(1.05); }
 
-/* fallback shown by credits.js when the photo is missing */
 .photo .initial {
   display: grid;
   place-items: center;
@@ -240,7 +232,6 @@ body > * {
   text-shadow: 0 3px 0 var(--moss-edge);
 }
 
-/* little star on each photo */
 .photo::after {
   content: "✦";
   position: absolute;
@@ -261,13 +252,12 @@ body > * {
 
 .name {
   margin: 0;
-  font-family: 'Palette Mosaic';
+  font-family: Darumadrop One;
   font-weight: 400;
-  font-size: 1.9rem;
+  font-size: 2.1rem;
   line-height: 1.1;
 }
 
-/* role: sewn felt tag */
 .role {
   display: inline-block;
   margin: 10px 0 12px;
@@ -289,7 +279,6 @@ body > * {
   line-height: 1.5;
 }
 
-/* ---------- contact buttons ---------- */
 .contacts {
   display: flex;
   gap: 14px;
@@ -319,7 +308,6 @@ body > * {
 .contact:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--moss-edge); }
 .contact:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-/* tooltip */
 .contact::after {
   content: attr(data-tip);
   position: absolute;
@@ -342,7 +330,6 @@ body > * {
   transform: translate(-50%, 0);
 }
 
-/* ---------- thank-you note ---------- */
 .thanks {
   --tilt: 0.8deg;
   position: relative;
@@ -356,7 +343,6 @@ body > * {
   transform: rotate(var(--tilt));
 }
 
-/* tape on top */
 .thanks::before {
   content: "";
   position: absolute;
@@ -390,7 +376,6 @@ body > * {
   font-size: 0.95rem;
 }
 
-/* ---------- toast ---------- */
 .toast {
   position: fixed;
   left: 50%;
@@ -412,7 +397,6 @@ body > * {
   transform: translate(-50%, 0) scale(1);
 }
 
-/* ---------- reveal on scroll (only when JS is running) ---------- */
 .js .reveal {
   opacity: 0;
   transform: translateY(40px) rotate(var(--tilt, 0deg)) scale(0.92);
@@ -426,7 +410,6 @@ body > * {
 }
 .js .thanks.reveal.in:hover { transform: rotate(0deg) scale(1.02); }
 
-/* ---------- responsive navbar ---------- */
 @media (max-width: 900px) {
   .navbar { gap: 1rem; padding: 0.5rem 1rem; }
   .atmlogo { padding-left: 0; }
