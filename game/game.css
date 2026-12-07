@@ -1,19 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Doodle+Shadow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Palette+Mosaic&family=Rubik+Dirt&family=Rubik+Doodle+Shadow&display=swap');
 
 :root {
   --cream: #FFFDF0;
   --paper: #fff7de;
   --orange: #c46901;
   --orange-dark: #8a4a05;
+  --amber: #f6c371;
+  --amber-edge: #d9a24f;
   --green: #2f5648;
+  --moss: #5d8a4a;
+  --moss-edge: #365a2c;
   --text: #3a2410;
-  --shadow: 0 8px 0 rgba(138, 74, 5, 0.18);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
+/* ---------- page + dotted background ---------- */
 body {
   position: relative;
   isolation: isolate;
@@ -23,7 +26,7 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: 'Darumadrop One', system-ui, sans-serif;
 }
 
 body::before {
@@ -37,11 +40,9 @@ body::before {
   transform: rotate(-12deg);
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
-}
+body > * { position: relative; z-index: 1; }
 
+/* ---------- top bar ---------- */
 .topbar {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
@@ -52,31 +53,32 @@ body > * {
   padding: 1rem clamp(1rem, 3vw, 2rem) 0;
 }
 
-.icon-btn {
+.back-home {
   display: inline-flex;
   width: 44px;
   height: 44px;
+  flex: 0 0 44px;
   align-items: center;
   justify-content: center;
   border: 2px solid rgba(0, 0, 0, 0.2);
   border-radius: 50%;
-  background: var(--orange);
+  background-color: #c46901;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
-  color: var(--cream);
+  color: #FFFDF0;
   font-family: Arial, sans-serif;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: bold;
   line-height: 1;
   text-decoration: none;
-  transition: transform 0.2s, background-color 0.2s;
+  transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
 }
-
-.icon-btn:hover {
-  transform: translateX(-2px);
-  background: var(--orange-dark);
+.back-home:hover {
+  transform: rotate(-8deg) scale(1.12);
+  background-color: #a85700;
 }
+.back-home:active { transform: translateY(3px); }
 
-.icon-btn:focus-visible,
+.back-home:focus-visible,
 .enzyme-btn:focus-visible,
 #user-input:focus-visible {
   outline: 3px solid var(--green);
@@ -86,137 +88,246 @@ body > * {
 .head-title {
   margin: 0;
   color: var(--orange);
-  font-family: "Rubik Doodle Shadow", system-ui, sans-serif;
+  font-family: 'Rubik Doodle Shadow', system-ui, sans-serif;
   font-size: clamp(1.5rem, 4vw, 2.75rem);
   font-weight: 400;
   text-align: center;
+  animation: wobble 1s steps(1, end) infinite;
 }
 
-.score-hud {
-  position: relative;
-  z-index: 1;
+@keyframes wobble {
+  0%, 49.99% { transform: rotate(1.2deg); }
+  50%, 100%  { transform: rotate(-1.2deg); }
 }
+
+/* ---------- score: sewn patch ---------- */
+.score-hud { position: relative; }
 
 .score-badge {
+  position: relative;
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.55rem 1rem;
-  border: 2px solid rgba(0, 0, 0, 0.12);
-  border-radius: 999px;
-  background: var(--green);
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+  padding: 0.55rem 1.3rem;
+  border-radius: 20px 24px 18px 26px / 24px 18px 26px 20px;
+  background-color: var(--moss);
+  background-image: var(--grain);
   color: var(--cream);
-  font-family: Darumadrop One, system-ui, sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 0 var(--moss-edge);
+  filter: drop-shadow(0 5px 0 var(--moss-edge));
+  transform: rotate(2deg);
+  animation: bob 3.2s ease-in-out infinite;
 }
 
+.score-badge::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(255, 253, 240, 0.65);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@keyframes bob {
+  0%, 100% { transform: rotate(2deg) translateY(0); }
+  50%      { transform: rotate(0.5deg) translateY(-3px); }
+}
+
+.plus-one {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0.5rem;
+  color: var(--moss-edge);
+  font-size: 1.7rem;
+  opacity: 0;
+  transform: translateY(8px) scale(0.6);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(.34, 1.8, .64, 1);
+  pointer-events: none;
+}
+.plus-one::after {
+  content: " ✦";
+  color: #e0a030;
+}
+.plus-one.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ---------- main layout ---------- */
 .level {
   display: flex;
   width: min(100%, 1040px);
   flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 0 auto;
-  padding: 1rem clamp(1rem, 3vw, 2rem) 3rem;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
 }
 
+/* picture frame, like a polaroid pinned to the table */
 .dna-graphic {
   display: block;
   width: min(100%, 900px);
   aspect-ratio: 16 / 8;
   margin: 0 auto;
-  border: 3px solid var(--orange);
-  border-radius: 24px;
+  padding: 10px;
+  border: 6px solid var(--cream);
+  border-radius: 26px;
   background: var(--paper);
-  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+  box-shadow: 0 9px 0 #e3c88a, 0 0 0 3px rgba(196, 105, 1, 0.25);
   object-fit: contain;
+  transform: rotate(-0.8deg);
+  animation: float 6s ease-in-out infinite;
 }
 
+@keyframes float {
+  0%, 100% { transform: rotate(-0.8deg) translateY(0); }
+  50%      { transform: rotate(0.4deg) translateY(-6px); }
+}
+
+/* ---------- instruction card ---------- */
 .title {
+  position: relative;
   width: min(100%, 900px);
-  margin: 0;
-  padding: 1rem 1.25rem;
-  border: 2px solid rgba(196, 105, 1, 0.35);
-  border-radius: 20px;
+  margin: 0.4rem 0 0;
+  padding: 1.1rem 1.6rem;
+  border-radius: 22px;
   background: var(--paper);
+  box-shadow: 0 7px 0 #e3c88a;
   color: var(--text);
-  font-family: Darumadrop One, system-ui, sans-serif;
   font-size: clamp(1.2rem, 3vw, 1.8rem);
   font-weight: 400;
   line-height: 1.3;
   text-align: center;
+  transform: rotate(0.6deg);
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2px dashed rgba(196, 105, 1, 0.35);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* tiny star in the corner */
+.title::after {
+  content: "✦";
+  position: absolute;
+  top: -12px;
+  right: 22px;
+  color: #e0a030;
+  font-size: 1.6rem;
+  transform: rotate(14deg);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: rotate(14deg) scale(1); opacity: 1; }
+  50%      { transform: rotate(30deg) scale(1.25); opacity: 0.75; }
 }
 
 .subtitle {
   margin: 0;
   color: var(--orange-dark);
-  font-family: Darumadrop One, system-ui, sans-serif;
   font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 400;
   text-align: center;
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
 }
 
 .hint {
-  font-family: Darumadrop One;
   margin: 0 0 0.75rem;
   color: var(--text);
   font-size: clamp(1.4rem, 3vw, 1.8rem);
   text-align: center;
 }
 
+/* ---------- enzyme choices: little paper buttons ---------- */
 .actions {
   display: flex;
   width: min(100%, 900px);
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  margin: 0 0 1.5rem;
+  gap: 1.1rem;
+  margin: 0.4rem 0 1.5rem;
 }
 
 .enzyme-btn {
+  position: relative;
   display: inline-flex;
-  min-height: 64px;
+  min-height: 66px;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  padding: 0.75rem 1.1rem;
-  border: 2px solid rgba(138, 74, 5, 0.2);
+  padding: 0.75rem 1.3rem;
+  border: none;
   border-radius: 20px;
-  background: #f6c371;
-  box-shadow: var(--shadow);
+  background-color: var(--amber);
+  background-image: var(--grain);
+  box-shadow: 0 7px 0 var(--amber-edge);
   color: var(--text);
   cursor: pointer;
-  font-family: Darumadrop One, system-ui, sans-serif;
-  font-size: 1rem;
-  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  font-family: 'Darumadrop One', system-ui, sans-serif;
+  font-size: 1.05rem;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.3s cubic-bezier(.34, 1.8, .64, 1), box-shadow 0.2s, background-color 0.2s;
+  /* every button pops in when the game adds it */
+  animation: pop-in 0.5s cubic-bezier(.34, 1.8, .64, 1) backwards;
+}
+
+.enzyme-btn::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(255, 253, 240, 0.6);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.enzyme-btn:nth-child(4n+1) { --tilt: -1.8deg; animation-delay: 0s; }
+.enzyme-btn:nth-child(4n+2) { --tilt: 1.4deg;  animation-delay: 0.08s; }
+.enzyme-btn:nth-child(4n+3) { --tilt: -0.8deg; animation-delay: 0.16s; }
+.enzyme-btn:nth-child(4n)   { --tilt: 1.8deg;  animation-delay: 0.24s; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.7) rotate(var(--tilt, 0deg)); }
+  to   { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); }
 }
 
 .enzyme-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 11px 0 rgba(138, 74, 5, 0.18);
+  transform: rotate(0deg) translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 0 var(--amber-edge);
 }
 
 .enzyme-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 4px 0 rgba(138, 74, 5, 0.18);
+  transform: translateY(4px) scale(0.97);
+  box-shadow: 0 3px 0 var(--amber-edge);
 }
 
 .icon-dot {
   display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   place-items: center;
   overflow: hidden;
-  border: 2px solid var(--cream);
+  border: 3px solid var(--cream);
   border-radius: 50%;
   background: var(--paper);
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
-  align-items: center;
-  justify-content: center;
+  transition: transform 0.3s cubic-bezier(.34, 1.8, .64, 1);
 }
+.enzyme-btn:hover .icon-dot { transform: rotate(-12deg) scale(1.12); }
 
 .icon-dot img {
   display: block;
@@ -225,71 +336,106 @@ body > * {
   object-fit: cover;
 }
 
+/* feedback: happy hop / gentle shake */
 .enzyme-btn.correct {
-  background: #a9e19a;
+  background-color: #a9d98f;
+  box-shadow: 0 7px 0 #6fa65a;
   color: #173d22;
+  animation: hop 0.6s cubic-bezier(.34, 1.8, .64, 1);
 }
 
 .enzyme-btn.wrong {
-  background: #f6a29b;
+  background-color: #eda097;
+  box-shadow: 0 7px 0 #c0675c;
   color: #511b17;
+  animation: shake 0.45s ease;
 }
 
-.hidden {
-  display: none;
+@keyframes hop {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-14px) scale(1.1) rotate(-3deg); }
+  100% { transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px) rotate(-2deg); }
+  40%      { transform: translateX(7px) rotate(2deg); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(4px); }
+}
+
+.hidden { display: none !important; }
+
+/* ---------- typing step ---------- */
+#input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 900px);
+  text-align: center;
+  animation: pop-in 0.5s cubic-bezier(.34, 1.8, .64, 1);
 }
 
 #user-input {
   display: block;
   width: min(100%, 420px);
   margin: 0.75rem auto;
-  padding: 0.65rem 0.9rem;
-  border: 2px solid var(--orange);
-  border-radius: 14px;
-  background: var(--cream);
+  padding: 0.7rem 0.9rem;
+  border: 3px dashed var(--orange);
+  border-radius: 18px;
+  background: var(--paper);
   color: var(--text);
-  font-family: Darumadrop One;
+  font-family: 'Darumadrop One', system-ui, sans-serif;
   font-size: clamp(1.2rem, 4vw, 1.8rem);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-align: center;
+  box-shadow: inset 0 3px 0 rgba(138, 74, 5, 0.1);
+  transition: transform 0.25s cubic-bezier(.34, 1.8, .64, 1), border-color 0.2s, background-color 0.2s;
 }
 
+#user-input::placeholder {
+  color: rgba(138, 74, 5, 0.45);
+  letter-spacing: 0.05em;
+}
+
+#user-input:focus {
+  border-style: solid;
+  border-color: var(--moss);
+  background: var(--cream);
+  transform: scale(1.03) rotate(-0.6deg);
+}
+
+/* CHECK: green felt patch */
 #check-btn {
   display: flex;
-  margin: 0 auto;
-  background: var(--green);
+  margin: 0.4rem auto 0;
+  padding: 0.8rem 2.2rem;
+  background-color: var(--moss);
+  box-shadow: 0 7px 0 var(--moss-edge);
   color: var(--cream);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 var(--moss-edge);
+  --tilt: -1.5deg;
 }
+#check-btn:hover  { box-shadow: 0 12px 0 var(--moss-edge); }
+#check-btn:active { box-shadow: 0 3px 0 var(--moss-edge); }
 
-.plus-one {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  right: 0.5rem;
-  color: var(--green);
-  font-size: 1.5rem;
-  font-weight: 800;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.plus-one.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+/* ---------- mobile ---------- */
 @media (max-width: 600px) {
   .topbar {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 0.5rem;
   }
 
-  .head-title {
-    font-size: clamp(1.25rem, 5vw, 1.8rem);
-  }
+  .back-home { width: 44px; height: 44px; }
+
+  .head-title { font-size: clamp(1.25rem, 5vw, 1.8rem); }
 
   .score-hud {
-    grid-column: 2;
+    grid-column: 1 / -1;
     justify-self: end;
   }
 
@@ -298,9 +444,7 @@ body > * {
     padding-left: 0.75rem;
   }
 
-  .dna-graphic {
-    aspect-ratio: 4 / 3;
-  }
+  .dna-graphic { aspect-ratio: 4 / 3; }
 
   .enzyme-btn {
     width: min(100%, 420px);
@@ -309,15 +453,8 @@ body > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon-btn,
-  .enzyme-btn,
-  .plus-one {
-    transition: none;
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-#input-container {
-  text-align: center;
-  align-items: center;
-  justify-content: center;
 }
