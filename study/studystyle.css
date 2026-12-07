@@ -75,3 +75,7 @@
     text-decoration: none;
     color: inherit;
 }
+
+.navbarword[aria-current="page"] {
+    color: #c46901;
+}

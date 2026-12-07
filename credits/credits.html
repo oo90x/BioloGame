@@ -1,11 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Credits | BioloGame</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Credits | BioloGame</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Palette+Mosaic&family=Rubik+Dirt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="credits.css" />
 </head>
-<body style="display: flex; justify-content: center; align-items: center;">
-    <h1>THIS IS CREDITS</h1>
+<body>
+
+  <header class="navbar">
+    <div class="atmlogo">
+      <a class="back-home" href="../index.html" aria-label="Back to home">&lt;</a>
+      <img class="atmlogoimage" src="../image/atmlogo.png" alt="ATM Logo">
+    </div>
+
+    <nav class="submenu" aria-label="Main navigation">
+      <div class="logos">
+        <a href="../study/study.html" class="navbarword">study</a>
+      </div>
+      <div class="logos">
+        <a href="../summary/summary.html" class="navbarword">summary</a>
+      </div>
+      <div class="logos">
+        <a href="./credits.html" class="navbarword current" aria-current="page">credits</a>
+      </div>
+
+      <a class="logos" href="https://medium.com/@your-username" target="_blank" aria-label="Medium" rel="noopener noreferrer">
+        <i class="fa-brands fa-medium" style="font-size: 180%;"></i>
+      </a>
+      <a class="logos" href="https://github.com/oo90x" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
+        <i class="fa-brands fa-github" style="font-size: 180%;"></i>
+      </a>
+    </nav>
+  </header>
+
+  <!-- heading -->
+  <header class="hero">
+    <p class="hero-small">made with love &amp; a lot of snacks by</p>
+    <h1 class="hero-title">ATM</h1>
+  </header>
+
+  <!-- team cards -->
+  <main class="team" id="team">
+
+    <!-- ===== member 1 ===== -->
+    <article class="member reveal">
+      <div class="photo">
+        <img src="./image/members/member1.png" alt="Photo of Chaichanok" data-initial="C">
+      </div>
+      <h2 class="name">Chaichanok</h2>
+      <span class="role">Developer</span>
+      <p class="bio">
+        Built the game logic and the website. Loves tinkering with code, physics and
+        anything that makes learning feel like play.
+      </p>
+      <ul class="contacts">
+        <li><a class="contact" href="https://github.com/oo90x" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        <li><a class="contact" href="https://medium.com/@your-username" target="_blank" rel="noopener noreferrer" aria-label="Medium" data-tip="Medium"><i class="fa-brands fa-medium"></i></a></li>
+        <li><button class="contact copy" type="button" data-copy="member1@example.com" aria-label="Copy email" data-tip="Copy email"><i class="fa-solid fa-envelope"></i></button></li>
+      </ul>
+    </article>
+
+    <!-- ===== member 2 ===== -->
+    <article class="member reveal">
+      <div class="photo">
+        <img src="./image/members/member2.png" alt="Photo of Member Two" data-initial="M">
+      </div>
+      <h2 class="name">Member Two</h2>
+      <span class="role">Illustrator</span>
+      <p class="bio">
+        Drew the cute enzyme characters and the cozy look of the game. Always has a
+        sketchbook within reach.
+      </p>
+      <ul class="contacts">
+        <li><a class="contact" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        <li><a class="contact" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tip="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+        <li><button class="contact copy" type="button" data-copy="member2@example.com" aria-label="Copy email" data-tip="Copy email"><i class="fa-solid fa-envelope"></i></button></li>
+      </ul>
+    </article>
+
+    <!-- ===== member 3 ===== -->
+    <article class="member reveal">
+      <div class="photo">
+        <img src="./image/members/member3.png" alt="Photo of Member Three" data-initial="M">
+      </div>
+      <h2 class="name">Member Three</h2>
+      <span class="role">Content &amp; Research</span>
+      <p class="bio">
+        Researched the biology and wrote the questions, so every quiz is accurate
+        (and a little bit fun).
+      </p>
+      <ul class="contacts">
+        <li><a class="contact" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        <li><a class="contact" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        <li><button class="contact copy" type="button" data-copy="member3@example.com" aria-label="Copy email" data-tip="Copy email"><i class="fa-solid fa-envelope"></i></button></li>
+      </ul>
+    </article>
+
+  </main>
+
+  <!-- thank-you note -->
+  <section class="thanks reveal">
+    <h2>thank you for playing!</h2>
+    <p>
+      BioloGame started as a class project and grew into something we're proud of.
+      Thanks to our teachers, friends and everyone who tested it and gave feedback.
+    </p>
+  </section>
+
+  <footer class="footer">BioloGame · 2026</footer>
+
+  <!-- "copied" toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="credits.js"></script>
 </body>
 </html>

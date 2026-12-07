@@ -186,6 +186,10 @@ body > * {
     text-decoration: none;
 }
 
+.navbarword[aria-current="page"] {
+    color: #c46901;
+}
+
 .overall {
     margin-left: 200px;
 }
