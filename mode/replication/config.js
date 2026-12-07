@@ -3,21 +3,21 @@ export const START_IMAGE = "../image/topo0.jpg";
 
 // ปุ่ม/ไอคอนที่ใช้ใน shop & track ด้านล่าง (รวมถึง id ที่ใช้ตอบ)
 export const CATALOG = [
-  { id: "topoisomerase", name: "Topoisomerase", img: "../image/Topoisomerase.png" },
-  { id: "helicase",      name: "Helicase",      img: "../image/helicase.png" },
-  { id: "SSB_Protein",   name: "SSB Protein",   img: "../image/SSB_Protein-fotor-bg-remover-20250811192919.png" },
-  { id: "primase",       name: "Primase",       img: "../image/primase.png" },
-  { id: "dna_pol_iii",   name: "DNA Polymerase III", img: "../image/DNA_pol_iii.png" },
-  { id: "dna_pol_i",     name: "DNA Polymerase I",   img: "../image/DNA_pol_i.png" },
-  { id: "ligase",        name: "Ligase",        img: "../image/ligase.png" },
-  { id: "ribosome",      name: "Ribosome",      img: "../image/ribosome.png" },
-  { id: "RNA_Polymerase", name: "RNA Polymerase", img: "../image/RNA_Polymerase.png" },
-  { id: "Transcription_Factor", name: "Transcription Factor", img: "../image/Transcription_Factor.png" },
-  { id:"oxidoreductase", name:"Oxidoreductase", img:"../image/Oxidoreductase.png" },
+  { id: "topoisomerase", name: "Topoisomerase", img: "../image/newenzyme/topoisomerase.png" },
+  { id: "helicase",      name: "Helicase",      img: "../image/newenzyme/helicase.png" },
+  { id: "SSB_Protein",   name: "SSB Protein",   img: "../image/newenzyme/ssb.png" },
+  { id: "primase",       name: "Primase",       img: "../image/newenzyme/primase.png" },
+  { id: "dna_pol_iii",   name: "DNA Polymerase III", img: "../image/newenzyme/pol3.png" },
+  { id: "dna_pol_i",     name: "DNA Polymerase I",   img: "../image/newenzyme/pol1.png" },
+  { id: "ligase",        name: "Ligase",        img: "../image/newenzyme/ligase.png" },
+  { id: "ribosome",      name: "Ribosome",      img: "../image/newenzyme/ribosome.png" },
+  { id: "RNA_Polymerase", name: "RNA Polymerase", img: "../image/newenzyme/rnapolymerase.png" },
+  { id: "Transcription_Factor", name: "Transcription Factor", img: "../image/newenzyme/transcriptionfactor.png" },
+  { id:"oxidoreductase", name:"Oxidoreductase", img:"../image/newenzyme/oxidoreductase.png" },
   { id:"amylase", name:"Amylase", img:"../image/amylase.png" },
-  { id: "modification", name: "5' cap & poly A-tail & Splicing", img: "../image/modification2.png" },
-  { id: "tRNA", name: "tRNA", img: "../image/tRNA.png" },
-  { id: "mRNA", name: "mRNA", img: "../image/mRNA.png" },
+  { id: "modification", name: "5' cap & poly A-tail & Splicing", img: "../image/newenzyme/fivecap.png" },
+  { id: "tRNA", name: "tRNA", img: "../image/newenzyme/trna.png" },
+  { id: "mRNA", name: "mRNA", img: "../image/newenzyme/mrna.png" },
 
 ];
 

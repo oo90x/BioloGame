@@ -52,7 +52,7 @@ try {
   console.warn('Config not found, falling back to default ENZYMES.', e);
   // fallback ชุดเดิมของคุณ
   CATALOG = [
-    { id:"topoisomerase", name:"Topoisomerase", img:"../image/Topoisomerase.png" },
+    { id:"topoisomerase", name:"Topoisomerase", img:"../image/newenzyme/topoisomerase.png" },
     { id:"helicase", name:"Helicase", img:"../image/helicase.png" },
     { id:"primase", name:"Primase", img:"../image/primase.png" },
     { id:"ligase", name:"Ligase", img:"../image/ligase.png" },
