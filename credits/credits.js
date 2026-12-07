@@ -1,3 +1,39 @@
+const hoverSound = new Audio(new URL('../sound/hoverClickSound.mp3', import.meta.url).href);
+hoverSound.preload = 'auto';
+let hoverSoundWarningShown = false;
+
+const playHoverSound = () => {
+  hoverSound.currentTime = 0;
+  hoverSound.play().catch(error => {
+    if (!hoverSoundWarningShown) {
+      console.warn('Unable to play the hover sound:', error);
+      hoverSoundWarningShown = true;
+    }
+  });
+};
+
+document.querySelectorAll('.navbar .logos, .navbar .back-home').forEach(element => {
+  element.addEventListener('mouseenter', playHoverSound);
+});
+
+const cardHoverSound = new Audio(new URL('../sound/subtleHoverClickSound.mp3', import.meta.url).href);
+cardHoverSound.preload = 'auto';
+let cardHoverSoundWarningShown = false;
+
+const playCardHoverSound = () => {
+  cardHoverSound.currentTime = 0;
+  cardHoverSound.play().catch(error => {
+    if (!cardHoverSoundWarningShown) {
+      console.warn('Unable to play the card hover sound:', error);
+      cardHoverSoundWarningShown = true;
+    }
+  });
+};
+
+document.querySelectorAll('.member, .thanks').forEach(element => {
+  element.addEventListener('mouseenter', playCardHoverSound);
+});
+
 // ---------- 1. reveal cards as they scroll into view ----------
 const revealEls = document.querySelectorAll('.reveal');
 
