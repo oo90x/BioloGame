@@ -75,8 +75,8 @@
   padding: 0 1rem 0.75rem;
   border-bottom: 2px dashed rgba(196, 105, 1, 0.4);
   color: var(--summary-orange);
-  font-family: "Palette Mosaic", system-ui;
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-family: Darumadrop One, system-ui;
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
 }
 
 .labels span:last-child {
