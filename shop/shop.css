@@ -140,7 +140,8 @@ body > * {
 
 .title-big {
   display: block;
-  font-family: 'Rubik Dirt', system-ui;
+  font-family: Rubik Doodle Shadow, system-ui;
+  font-weight: 500;
   font-size: clamp(2rem, 6vw, 4rem);
   color: var(--orange);
   text-transform: uppercase;
