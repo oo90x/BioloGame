@@ -1,4 +1,4 @@
-export const MAX_SCORE = 7;
+export const MAX_SCORE = 8;
 export const START_IMAGE = "../image/topo0.jpg";
 
 // ปุ่ม/ไอคอนที่ใช้ใน shop & track ด้านล่าง (รวมถึง id ที่ใช้ตอบ)
@@ -78,21 +78,26 @@ export const STEPS = [
     id: 4,
     correctId: 'primase',
     idleMsg: 'Enzymes are looking for a place to start.',
-    okMsg: 'Good! Primers are in. Time to add nucleotides!',
+    okMsg: 'Good! Primers are in.',
     wrongMsg: 'Seems like your enzymes do not know where to begin???',
     image: '../image/primase.jpg'
   },
 
-  // 🔸 ขั้นพิเศษ: ต้องกรอก ATCG
   {
     id: 5,
     correctId: 'dna_pol_iii',
-    idleMsg: 'Time to add nucleotides!',
-    okMsg: 'Good! adding complementary bases.',
+    idleMsg: 'Choose enzyme to add nucleotides after primers.',
+    okMsg: 'DNA Polymerase III is ready. Enter the complementary strand.',
     wrongMsg: 'The strands are not yet completed.',
+    image: '../image/dnapol3.jpg'
+  },
+
+  {
+    id: 6,
+    idleMsg: 'Time to add nucleotides!',
+    image: '../image/dnapol3.jpg',
     requiresInput: true,
     prompt: 'Enter the complementary strand and press CHECK.',
-    // เรียกตอนเข้าสเต็ปนี้ (หลังตอบเอนไซม์ถูก)
     onEnter(ctx){
       ctx.image('../image/dnapol3.jpg');
       ctx.templateDNA = genDNA(6);
@@ -100,7 +105,6 @@ export const STEPS = [
       ctx.userInput.value = '';
       ctx.inputBox.classList.remove('hidden');
     },
-    // ตรวจคำตอบที่กรอก
     validate(ctx, input){
       const okPattern = /^[ATCG]{6}$/;
       if(!okPattern.test(input)) return { ok:false, msg:'Use only A, T, C, G (length 6). Try again!' };
@@ -108,7 +112,6 @@ export const STEPS = [
       if(input !== correct) return { ok:false, msg:'Incorrect complementary strand. Try again!' };
       return { ok:true };
     },
-    // ถ้ากรอกถูก
     onInputCorrect(ctx){
       ctx.image('../image/completestrand.jpg');
       ctx.inputBox.classList.add('hidden');
@@ -116,7 +119,7 @@ export const STEPS = [
   },
 
   {
-    id: 6,
+    id: 7,
     correctId: 'dna_pol_i',
     idleMsg: 'There are still some primers left in the strands.',
     okMsg: 'Great! DNA Polymerase I replaced primers.',
@@ -124,7 +127,7 @@ export const STEPS = [
     image: '../image/dnapol1.jpg'
   },
   {
-    id: 7,
+    id: 8,
     correctId: 'ligase',
     idleMsg: 'Quick!, join those gaps',
     okMsg: 'Congrats! Ligase sealed the gaps!',
