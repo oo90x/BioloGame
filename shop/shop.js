@@ -75,7 +75,12 @@ let selected = loadSelected();
 
 // render grid
 const grid = document.getElementById("grid");
-grid.innerHTML = CATALOG.map((e) => cardHTML(e)).join("");
+const shuffledCatalog = [...CATALOG];
+for (let i = shuffledCatalog.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledCatalog[i], shuffledCatalog[j]] = [shuffledCatalog[j], shuffledCatalog[i]];
+}
+grid.innerHTML = shuffledCatalog.map((e) => cardHTML(e)).join("");
 attachCardHandlers();
 
 // render dots
