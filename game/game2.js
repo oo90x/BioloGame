@@ -1,5 +1,19 @@
 import { getMode, $ } from '../common/ui.js';
 
+const hoverSound = new Audio(new URL('../sound/subtleHoverClickSound.mp3', import.meta.url).href);
+hoverSound.preload = 'auto';
+let hoverSoundWarningShown = false;
+
+const playHoverSound = () => {
+  hoverSound.currentTime = 0;
+  hoverSound.play().catch(error => {
+    if (!hoverSoundWarningShown) {
+      console.warn('Unable to play the hover sound:', error);
+      hoverSoundWarningShown = true;
+    }
+  });
+};
+
 const mode = getMode();
 const cfgMap = {
   replication: '../mode/replication/config.js',
@@ -83,6 +97,10 @@ actions.innerHTML = chosen.map(id => {
     : `<span class="icon-dot" style="background:${e.color||'#ccc'}"></span>`;
   return `<button class="enzyme-btn" data-id="${id}">${icon}<span>${e.name}</span></button>`;
 }).join('');
+
+document.querySelectorAll('.back-home, .enzyme-btn').forEach(element => {
+  element.addEventListener('mouseenter', playHoverSound);
+});
 
 // ------- core engine: next/enter/check -------
 function currentStep(){ return STEPS[stepIndex]; }
