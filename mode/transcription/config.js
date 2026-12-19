@@ -17,20 +17,6 @@ export const CATALOG = [
   { id: "mRNA", name: "mRNA", img: "../image/mRNA.png" },
   { id: "modification", name: "5' cap & poly A-tail & Splicing", img: "../image/modification2.png" },
   { id:"amylase", name:"Amylase", img:"../image/amylase.png" },
-  { id: "topoisomerase", name: "Topoisomerase", img: "../image/newenzyme/topoisomerase.png" },
-  { id: "helicase",      name: "Helicase",      img: "../image/newenzyme/helicase.png" },
-  { id: "SSB_Protein",   name: "SSB Protein",   img: "../image/newenzyme/ssb.png" },
-  { id: "primase",       name: "Primase",       img: "../image/newenzyme/primase.png" },
-  { id: "dna_pol_iii",   name: "DNA Polymerase III", img: "../image/newenzyme/pol3.png" },
-  { id: "dna_pol_i",     name: "DNA Polymerase I",   img: "../image/newenzyme/pol1.png" },
-  { id: "ligase",        name: "Ligase",        img: "../image/newenzyme/ligase.png" },
-  { id: "ribosome",      name: "Ribosome",      img: "../image/newenzyme/ribosome.png" },
-  { id: "RNA_Polymerase", name: "RNA Polymerase", img: "../image/newenzyme/rnapolymerase.png" },
-  { id: "Transcription_Factor", name: "Transcription Factor", img: "../image/newenzyme/transcriptionfactor.png" },
-  { id: "tRNA", name: "tRNA", img: "../image/newenzyme/trna.png" },
-  { id: "mRNA", name: "mRNA", img: "../image/newenzyme/mrna.png" },
-  { id: "modification", name: "5' cap & poly A-tail & Splicing", img: "../image/newenzyme/fivecap.png" },
-  { id:"amylase", name:"Amylase", img:"../image/amylase.png" },
 
 ];
 
